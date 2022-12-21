@@ -1,4 +1,4 @@
-# This is documentation of how to create an infinite map using my API
+# Documentation of how to create an infinite map using this api
 * I apologize in advance for the shitty documentation, ive never written any before
 * Feel free to contact me on the discord linked in this repo if you need help or have any questions implementing this API
 
@@ -46,112 +46,127 @@
 * Returns
 	- None
 
+
 `InfMap.localize_vector(Vector pos, Number chunksize or nil)->[Vector wrappedpos, Vector deltachunk]`
-##### Description
-* Changes a world vector to a local vector
-* Kind of like modulo, but for position
-##### Arguments
-* Vector pos: The position
-* Number chunksize: The size of the chunk that the position will be "wrapped" (Default = 10,000)
-##### Returns
-* Vector wrappedpos: The moduloed position
-* Vector deltachunk: How many chunks the position "crossed"
+* Description
+	- Changes a world vector to a local vector
+	- Kind of like modulo, but for position
+* Arguments
+	- Vector pos: The position
+	- Number chunksize: The size of the chunk that the position will be "wrapped" (Default = 10,000)
+* Returns
+	- Vector wrappedpos: The moduloed position
+	- Vector deltachunk: How many chunks the position "crossed"
+
 
 `InfMap.unlocalize_vector(Vector localpos, Vector chunkoffset)->[Vector newpos]`
-##### Description
-* Changes a local vector to world vector
-* (Takes a local position and offsets it by the size of however many chunks)
-* Opposite of `InfMap.localize_vector`
-##### Arguments
-* Vector localpos: The local position
-* Vector chunkoffset: How many chunks to offset, (can be nil, if it is, the local position is returned)
-##### Returns
-* Vector newpos: New world position
+* Description
+	- Changes a local vector to world vector
+	- (Takes a local position and offsets it by the size of however many chunks)
+	- Opposite of `InfMap.localize_vector`
+* Arguments
+	- Vector localpos: The local position
+	- Vector chunkoffset: How many chunks to offset, (can be nil, if it is, the local position is returned)
+* Returns
+	- Vector newpos: New world position
+
 
 `InfMap.intersect_box(Vector box1min, Vector box1max, Vector box2min, Vector box2max)->[Boolean intersecting]`
-##### Description
-* Does a basic intersection of 2 boxes and returns if they are "colliding"
-##### Arguments
-* Vector box1min: Min size for the first box
-* Vector box1max: Max size for the first box
-* Vector box2min: Min size for the second box
-* Vector box2max: Max size for the second box
-##### Returns
-* Boolean intersecting: True if the boxes are intersecting, false if not
+* Description
+	- Does a basic intersection of 2 boxes and returns if they are "colliding"
+* Arguments
+	- Vector box1min: Min size for the first box
+	- Vector box1max: Max size for the first box
+	- Vector box2min: Min size for the second box
+	- Vector box2max: Max size for the second box
+* Returns
+	- Boolean intersecting: True if the boxes are intersecting, false if not
+
 
 `InfMap.filter_entities(Entity ent)->[Boolean isfiltered]`
-##### Description
-* Returns true if the entity will be ignored during chunk teleportation, cross chunk collision, and other factors
-* Constraints and the world are automatically filtered
-##### Arguments
-* Entity ent: The entity to check
-##### Returns
-* Boolean intersecting: True if entity will be ignored, false if not
+* Description
+	- Returns true if the entity will be ignored during chunk teleportation, cross chunk collision, and other factors
+	- Constraints and the world are automatically filtered
+* Arguments
+	- Entity ent: The entity to check
+* Returns
+	- Boolean intersecting: True if entity will be ignored, false if not
+
 
 `InfMap.get_all_constrained(Entity ent)->[Table constrainedents]`
-##### Description
-* Returns a table of all physically constrained entities (not including parents)
-##### Arguments
-* Entity ent: The entity to check
-##### Returns
-* Table constrainedents: The table of constrained entities
+* Description
+	- Returns a table of all physically constrained entities (not including parents)
+* Arguments
+	- Entity ent: The entity to check
+* Returns
+	- Table constrainedents: The table of constrained entities
+
 
 `InfMap.get_all_parents(Entity ent)->[Table parentedents]`
-##### Description
-* Returns a table of all parents connected to an entity
-##### Arguments
-* Entity ent: The entity to check
-##### Returns
-* Table parentedents: The table of parented entities
+* Description
+	- Returns a table of all parents connected to an entity
+* Arguments
+	- Entity ent: The entity to check
+* Returns
+	- Table parentedents: The table of parented entities
+
 
 `InfMap.in_chunk(Vector pos, Number chunksize or nil)->[Boolean isinsidechunk]`
-##### Description
-* Returns if a local position is inside of a chunk
-* Can also be considered a point box intersection function
-##### Arguments
-* Vector pos: Local position
-* Number chunksize: Optional custom size for the box, extends from -x to x
-##### Returns
-* Boolean isinsidechunk: Is the position inside a chunk
+* Description
+	- Returns if a local position is inside of a chunk
+	- Can also be considered a point box intersection function
+* Arguments
+	- Vector pos: Local position
+	- Number chunksize: Optional custom size for the box, extends from -x to x
+* Returns
+	- Boolean isinsidechunk: Is the position inside a chunk
+
 
 `InfMap.find_in_chunk(Vector chunk)->[Table entities]`
-##### Description
-* Returns all the entities in a specified chunk
-* This is faster than any find function because it uses table lookups
-##### Arguments
-* Vector chunk: The chunk to check
-##### Returns
-* Table entities: The entities in the chunk
+* Description
+	- Returns all the entities in a specified chunk
+	- This is faster than any find function because it uses table lookups
+* Arguments
+	- Vector chunk: The chunk to check
+* Returns
+	- Table entities: The entities in the chunk
+
 
 `InfMap.constrained_status(Entity ent)->[Boolean isparent]`
-##### Description
-* Returns wheather the entity is the main parent entity to be teleported
-* Used internally
-##### Arguments
-* Entity ent: The entity to check
-##### Returns
-* Boolean: isparent
+* Description
+	- Returns wheather the entity is the main parent entity to be teleported
+	- Used internally
+* Arguments
+	- Entity ent: The entity to check
+* Returns
+	- Boolean: isparent
+
+
 
 ## Variables
 `InfMap.filter`
 * A table with all the useless entity classes (strings) in source
 * Entity classes in this table are ignored and will not be wrapped in chunks
 
+
 `InfMap.disable_pickup`
 * A table with entity classes (strings) that are ignored by physgun
 * Classes in this table are not picked up by physgun or gravgun
 * Classes in this table are not saved in gmod "saves"
 
+
 `InfMap.chunk_size`
 * Size of each chunk, default is 10,000 but can be edited per map by just setting the variable
 
+
+
 ## Custom Hooks
 `PropUpdateChunk [Entity ent, Vector chunk, Vector oldchunk]`
-##### Description
-* Runs when an entity passes through a chunk
-* Note: On client this function is called for every entity when the local player passes through a chunk
-* Note: Using Entity:InfMap_GetPos may give different results depending on if it was before or after the initial SetPos teleport
-##### Returns
-* Entity ent: The entity that passed through the chunk
-* Vector chunk: The current chunk the entity is now in
-* Vector oldchunk: The previous chunk the entity was in (can be nil if the entity was just spawned in!)
+* Description
+	- Runs when an entity passes through a chunk
+	- Note: On client this function is called for every entity when the local player passes through a chunk
+	- Note: Using Entity:InfMap_GetPos may give different results depending on if it was before or after the initial SetPos teleport
+* Returns
+	- Entity ent: The entity that passed through the chunk
+	- Vector chunk: The current chunk the entity is now in
+	- Vector oldchunk: The previous chunk the entity was in (can be nil if the entity was just spawned in!)
