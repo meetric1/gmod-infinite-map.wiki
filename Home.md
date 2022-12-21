@@ -1,6 +1,6 @@
 # This is documentation of how to create an infinite map using my API
 ### I apologize in advance for the shitty documentation, ive never written any before
-# Feel free to contact me on the discord linked in this repo if you need help or have any questions implementing this API
+### Feel free to contact me on the discord linked in this repo if you need help or have any questions implementing this API
 
 # How to Create An Infinite Map
 1. Install the infmap base
