@@ -1,8 +1,10 @@
 # This is documentation of how to create an infinite map using my API
-### I apologize in advance for the shitty documentation, ive never written any before
-### Feel free to contact me on the discord linked in this repo if you need help or have any questions implementing this API
+* I apologize in advance for the shitty documentation, ive never written any before
+* Feel free to contact me on the discord linked in this repo if you need help or have any questions implementing this API
 
-# How to Create An Infinite Map
+
+
+# How to Create an Infinite Map
 1. Install the infmap base
 2. Create a map using hammer
 	- Note: If you create a world brush it will loop infinitely in all directions
@@ -11,6 +13,8 @@
 3. Once your map is created, rename it so it has "infmap" as the second word in your map. This allows the api to distinguish whether to initialize or not
 	- Examples: gm_infmap_backrooms; gm_infmap_void; sb_infmap_planets, etc.
 4. Your map is now infinite!
+
+
 
 # Properly Initializing Custom Map LUA
 ### Custom LUA in infmaps are handled slightly differently because the LUA runs before every other addon for maximum compatibility, in order to have your map LUA intitialize correctly, follow these steps.
@@ -24,20 +28,23 @@
 	- Note: The `InfMap` table and its functions are already initialized when your file is run
 	- Note: The lua ran here initializes before any other addon can initialize
 
+
+
 # Main API
 * Most functions are detoured, functions such as SetPos and GetPos should just work and feel like a normal map
 * If you want to call the original non detoured function, put InfMap_ before calling it (Entity:InfMap_SetPos, InfMap.TraceLine)
 * in order to avoid rounding errors at high distances I would suggest setting the position with Entity:InfMap_SetPos and setting the chunk it is in
 
+
 ## Functions
 `InfMap.prop_update_chunk(Entity ent, Vector chunkpos)->[]`
-Description
-* Updates an entities chunk, does not *physically* move it
-Arguments
-* Entity ent: The entity to have chunk changed
-* Vector chunkpos: The new chunk it will be in
-Returns
-* None
+* Description
+	- Updates an entities chunk, does not *physically* move it
+* Arguments
+	- Entity ent: The entity to have chunk changed
+	- Vector chunkpos: The new chunk it will be in
+* Returns
+	- None
 
 `InfMap.localize_vector(Vector pos, Number chunksize or nil)->[Vector wrappedpos, Vector deltachunk]`
 ##### Description
