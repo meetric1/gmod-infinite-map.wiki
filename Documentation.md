@@ -17,7 +17,7 @@
 
 
 # Properly Initializing Custom Map LUA
-### Custom LUA in infmaps are handled slightly differently because the LUA runs before every other addon for maximum compatibility, in order to have your map LUA intitialize correctly, follow these steps.
+### Custom LUA in infmaps are handled slightly differently because the LUA runs before every other addon for maximum compatibility. In order to have your map LUA intitialize correctly, follow these steps.
 1. Start by creating a new addon
 2. Put your map in `addons/myaddon/maps`
 3. Create this file structure: `addons/myaddon/lua/infmap/yourmapname/..`
@@ -37,7 +37,7 @@
 
 
 ## Functions
-`InfMap.prop_update_chunk(Entity ent, Vector chunkpos)->[]`
+**InfMap.prop_update_chunk(Entity ent, Vector chunkpos)->[]**
 * Description
 	- Updates an entities chunk, does not *physically* move it
 * Arguments
@@ -47,7 +47,7 @@
 	- None
 
 
-`InfMap.localize_vector(Vector pos, Number chunksize or nil)->[Vector wrappedpos, Vector deltachunk]`
+**InfMap.localize_vector(Vector pos, Number chunksize or nil)->[Vector wrappedpos, Vector deltachunk]**
 * Description
 	- Changes a world vector to a local vector
 	- Kind of like modulo, but for position
