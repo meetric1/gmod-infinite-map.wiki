@@ -13,8 +13,7 @@
 4. Your map is now infinite!
 
 # Properly Initializing Custom Map LUA
-### Custom LUA in infmaps are handled slightly differently because the LUA runs before every other addon for maximum compatibility
-### In order to have your map LUA intitialize correctly, follow these steps.
+### Custom LUA in infmaps are handled slightly differently because the LUA runs before every other addon for maximum compatibility, in order to have your map LUA intitialize correctly, follow these steps.
 1. Start by creating a new addon
 2. Put your map in `addons/myaddon/maps`
 3. Create this file structure: `addons/myaddon/lua/infmap/yourmapname/..`
@@ -26,18 +25,18 @@
 	- Note: The lua ran here initializes before any other addon can initialize
 
 # Main API
-### Most functions are detoured, functions such as SetPos and GetPos should just work and feel like a normal map
-### If you want to call the original non detoured function, put InfMap_ before calling it (Entity:InfMap_SetPos, InfMap.TraceLine)
-### in order to avoid rounding errors at high distances I would suggest setting the position with Entity:InfMap_SetPos and setting the chunk it is in
+* Most functions are detoured, functions such as SetPos and GetPos should just work and feel like a normal map
+* If you want to call the original non detoured function, put InfMap_ before calling it (Entity:InfMap_SetPos, InfMap.TraceLine)
+* in order to avoid rounding errors at high distances I would suggest setting the position with Entity:InfMap_SetPos and setting the chunk it is in
 
 ## Functions
 `InfMap.prop_update_chunk(Entity ent, Vector chunkpos)->[]`
-##### Description
+Description
 * Updates an entities chunk, does not *physically* move it
-##### Arguments
+Arguments
 * Entity ent: The entity to have chunk changed
 * Vector chunkpos: The new chunk it will be in
-##### Returns
+Returns
 * None
 
 `InfMap.localize_vector(Vector pos, Number chunksize or nil)->[Vector wrappedpos, Vector deltachunk]`
