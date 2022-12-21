@@ -5,11 +5,11 @@
 # How to Create An Infinite Map
 1. Install the infmap base
 2. Create a map using hammer
-⋅⋅⋅* Note: If you create a world brush it will loop infinitely in all directions
-⋅⋅⋅* See the [Explanation video](https://youtu.be/NPsxeRELlNY) to see why this occurs
-⋅⋅⋅* I suggest just using an empty map with a skybox and adding your own LUA terrain
+	- Note: If you create a world brush it will loop infinitely in all directions
+	- See the [Explanation video](https://youtu.be/NPsxeRELlNY) to see why this occurs
+	- I suggest just using an empty map with a skybox and adding your own LUA terrain
 3. Once your map is created, rename it so it has "infmap" as the second word in your map. This allows the api to distinguish whether to initialize or not
-⋅⋅⋅* Examples: gm_infmap_backrooms; gm_infmap_void; sb_infmap_planets, etc.
+	- Examples: gm_infmap_backrooms; gm_infmap_void; sb_infmap_planets, etc.
 4. Your map is now infinite!
 
 # Properly Initializing Custom Map LUA
@@ -18,12 +18,12 @@
 1. Start by creating a new addon
 2. Put your map in `addons/myaddon/maps`
 3. Create this file structure: `addons/myaddon/lua/infmap/yourmapname/..`
-⋅⋅⋅* Note: Make sure everything is lowercase for linux!
+	- Note: Make sure everything is lowercase for linux!
 4. Make sure the LUA you are creating is inside of `addons/myaddon/lua/infmap/yourmapname/..` 
-⋅⋅⋅* Note: The LUA inside of `addons/myaddon/lua/infmap` is ran on *EVERY* infinite map, DO NOT put your LUA in here.
+	- Note: The LUA inside of `addons/myaddon/lua/infmap` is ran on *EVERY* infinite map, DO NOT put your LUA in here.
 5. Add your custom lua, files that start with 'cl_' and 'sh_' are automatically AddCSluaFile'd
-⋅⋅⋅* Note: The `InfMap` table and its functions are already initialized when your file is run
-⋅⋅⋅* Note: The lua ran here initializes before any other addon can initialize
+	- Note: The `InfMap` table and its functions are already initialized when your file is run
+	- Note: The lua ran here initializes before any other addon can initialize
 
 # Main API
 ### Most functions are detoured, functions such as SetPos and GetPos should just work and feel like a normal map
@@ -140,7 +140,7 @@
 * Size of each chunk, default is 10,000 but can be edited per map by just setting the variable
 
 ## Custom Hooks
-`"PropUpdateChunk" [Entity ent, Vector chunk, Vector oldchunk]`
+`PropUpdateChunk [Entity ent, Vector chunk, Vector oldchunk]`
 ##### Description
 * Runs when an entity passes through a chunk
 * Note: On client this function is called for every entity when the local player passes through a chunk
