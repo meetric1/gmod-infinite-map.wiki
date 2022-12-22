@@ -37,7 +37,7 @@
 
 
 ## Functions
-**InfMap.prop_update_chunk(Entity ent, Vector chunkpos)->[]**
+`InfMap.prop_update_chunk(Entity ent, Vector chunkpos)->[]`
 * Description
 	- Updates an entities chunk, does not *physically* move it
 * Arguments
@@ -47,7 +47,7 @@
 	- None
 
 
-**InfMap.localize_vector(Vector pos, Number chunksize or nil)->[Vector wrappedpos, Vector deltachunk]**
+`InfMap.localize_vector(Vector pos, Number chunksize or nil)->[Vector wrappedpos, Vector deltachunk]`
 * Description
 	- Changes a world vector to a local vector
 	- Kind of like modulo, but for position
