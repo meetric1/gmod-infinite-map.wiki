@@ -158,6 +158,8 @@
 `InfMap.chunk_size`
 * Size of each chunk, default is 10,000 but can be edited per map by just setting the variable
 
+`Entity.CHUNK_OFFSET`
+* A Vector that is on __most__ entities (it can be nil!), this stores the chunk the entity is in
 
 
 ## Custom Hooks
