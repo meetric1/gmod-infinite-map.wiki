@@ -31,7 +31,7 @@
 
 # Setting up the .OBJ Loader
 ### InfMap comes with a .OBJ loader so you can make maps using this base without using hammer
-Go to [this](https://www.youtube.com/watch?v=dQw4w9WgXcQ) Youtube video to see how to set it up since its difficult to explain without visuals
+Go to [this](https://github.com/Mee12345/Infinite-Map-.OBJ-Example) Github Repo to see how to set it up with a provided example.
 
 # Main API
 * Most functions are detoured, functions such as SetPos and GetPos should just work and feel like a normal map
