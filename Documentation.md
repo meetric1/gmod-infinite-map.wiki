@@ -93,7 +93,7 @@ Go to [this](https://github.com/Mee12345/Infinite-Map-.OBJ-Example) Github Repo 
 * Arguments
 	- Entity ent: The entity to check
 * Returns
-	- Boolean intersecting: True if entity will be ignored, false if not
+	- Boolean isfiltered: True if entity will be ignored, false if not
 
 
 `InfMap.get_all_constrained(Entity ent)->[Table constrainedents]`
@@ -125,16 +125,6 @@ Go to [this](https://github.com/Mee12345/Infinite-Map-.OBJ-Example) Github Repo 
 	- Boolean isinsidechunk: Is the position inside a chunk
 
 
-`InfMap.find_in_chunk(Vector chunk)->[Table entities]`
-* Description
-	- Returns all the entities in a specified chunk
-	- This is faster than any find function because it uses table lookups
-* Arguments
-	- Vector chunk: The chunk to check
-* Returns
-	- Table entities: The entities in the chunk
-
-
 `InfMap.constrained_status(Entity ent)->[Boolean isparent]`
 * Description
 	- Returns wheather the entity is the main parent entity to be teleported
@@ -144,7 +134,18 @@ Go to [this](https://github.com/Mee12345/Infinite-Map-.OBJ-Example) Github Repo 
 * Returns
 	- Boolean: isparent
 
-
+`InfMap.parse_obj(String objectname, Matrix matrix, Number collisiontype, String extrashaders)->[]`
+* Description
+	- Loads a .obj in-game
+	- .obj can be as large as you want
+	- See the [example](https://github.com/Mee12345/Infinite-Map-OBJ-Example) for more information
+* Arguments
+	- String objectname: The .obj to load
+	- Matrix matrix: custom matrix to rotate/scale/translate model by
+	- Number collisiontype: 1 for visual, 2 for collision only, 3 for both
+	- String extrashaders: Extra shader parameters such as "nocull" or "alphatest"
+* Returns
+	- None
 
 ## Variables
 `InfMap.filter`
