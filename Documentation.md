@@ -172,6 +172,7 @@ Go to [this](https://github.com/Mee12345/Infinite-Map-.OBJ-Example) Github Repo 
 	- Runs when an entity passes through a chunk
 	- Note: On client this function is called for every entity when the local player passes through a chunk
 	- Note: Using Entity:InfMap_GetPos may give different results depending on if it was before or after the initial SetPos teleport
+        - Note: Calling InfMap.prop_update_chunk() on the entity may cause a stack overflow!
 * Returns
 	- Entity ent: The entity that passed through the chunk
 	- Vector chunk: The current chunk the entity is now in
